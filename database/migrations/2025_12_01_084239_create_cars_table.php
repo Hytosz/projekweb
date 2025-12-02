@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('cars', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('title');
+            $table->string('brand')->nullable();
+            $table->string('model')->nullable();
+            $table->year('year')->nullable();
+            $table->unsignedBigInteger('price')->default(0);
+            $table->string('mileage')->nullable();
+            $table->string('color')->nullable();
+            $table->text('description')->nullable();
+            $table->enum('status', ['available','sold'])->default('available');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('cars');
+    }
+};
